@@ -2,6 +2,22 @@ name: podcast sync
 
 on:
   workflow_dispatch:
+    inputs:
+      pids:
+        description: "Optional Xiaoyuzhou podcast pid(s) or URL(s), comma-separated (e.g. 66b4ec5e29b084247093375f). Leave empty for full + tracked sync."
+        required: false
+        default: ""
+        type: string
+      incremental:
+        description: "Stop fetching tracked/targeted podcast episodes at the latest timestamp already in Notion"
+        required: false
+        default: false
+        type: boolean
+      skip_delete:
+        description: "Skip deleting unplayed episodes in Notion"
+        required: false
+        default: false
+        type: boolean
   schedule:
     - cron: "0 0 * * *"
 concurrency:
@@ -12,9 +28,12 @@ jobs:
     name: Sync
     runs-on: ubuntu-latest
     env:
-        NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-        NOTION_PAGE: ${{ secrets.NOTION_PAGE }}
-        REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      NOTION_PAGE: ${{ secrets.NOTION_PAGE }}
+      REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+      SYNC_PIDS: ${{ inputs.pids }}
+      INCREMENTAL_SYNC: ${{ inputs.incremental }}
+      SKIP_DELETE: ${{ inputs.skip_delete }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
