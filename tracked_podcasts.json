@@ -1,0 +1,11 @@
+{
+  "podcasts": [
+    {
+      "pid": "66b4ec5e29b084247093375f",
+      "name": "十分吸引",
+      "url": "https://www.xiaoyuzhoufm.com/podcast/66b4ec5e29b084247093375f",
+      "sync_all_episodes": true,
+      "keep_unplayed": true
+    }
+  ]
+}
